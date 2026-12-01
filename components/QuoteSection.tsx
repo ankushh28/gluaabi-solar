@@ -131,7 +131,11 @@ export default function QuoteSection({ variant = "home" }: { variant?: Variant }
   const err = (n: string) => (errors[n] ? "field invalid" : "field");
 
   return (
-    <div className={done ? "quote reveal sent" : "quote reveal"} ref={boxRef}>
+    // The fade-in class lives on this wrapper, not on the box below: React rewrites the
+    // box's className when the form is sent, which would wipe the fade-in's "in" class
+    // and leave the whole section invisible.
+    <div className="reveal">
+    <div className={done ? "quote sent" : "quote"} ref={boxRef}>
       <div className="quote-side">
         <span className="eyebrow" style={{ color: "var(--sun)" }}>{t.eyebrow}</span>
         <h2>{t.title}</h2>
@@ -230,6 +234,7 @@ export default function QuoteSection({ variant = "home" }: { variant?: Variant }
           </a>
         </div>
       </form>
+    </div>
     </div>
   );
 }
